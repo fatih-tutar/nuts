@@ -27,13 +27,20 @@ class OrderController extends Controller
             ? $request->query('season_id')
             : (string) ($seasons->first()?->id ?? '');
 
-        $orders = Order::query()
-            ->with(['customer', 'season.product'])
+        $filteredOrders = Order::query()
             ->when($status !== '', fn ($q) => $q->where('status', $status))
-            ->when($seasonId !== '' && $seasonId !== null, fn ($q) => $q->where('season_id', $seasonId))
+            ->when($seasonId !== '' && $seasonId !== null, fn ($q) => $q->where('season_id', $seasonId));
+
+        $orders = (clone $filteredOrders)
+            ->with(['customer', 'season.product'])
             ->latest('id')
             ->paginate(40)
             ->withQueryString();
+
+        $totals = (clone $filteredOrders)
+            ->join('seasons', 'orders.season_id', '=', 'seasons.id')
+            ->selectRaw('COALESCE(SUM(orders.quantity_kg * seasons.unit_price), 0) as total_revenue_try')
+            ->first();
 
         $editing = $this->resolveEditing($request);
         $showCreateModal = $request->boolean('create') || old('_modal') === 'create-order';
@@ -48,6 +55,7 @@ class OrderController extends Controller
                 'status' => $status,
                 'season_id' => $seasonId,
             ],
+            'totalRevenueTry' => round((float) ($totals->total_revenue_try ?? 0), 2),
             'editing' => $editing,
             'showCreateModal' => $showCreateModal,
             'showEditModal' => $showEditModal,

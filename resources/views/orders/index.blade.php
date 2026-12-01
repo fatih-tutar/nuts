@@ -134,14 +134,25 @@
                             </tr>
                         @endforelse
                     </tbody>
+                    @if ($orders->total() > 0)
+                        <tfoot class="bg-gray-50 border-t border-gray-200">
+                            <tr>
+                                <td colspan="2" class="md:hidden px-3 py-3 text-xs text-gray-500">
+                                    Toplam {{ number_format($orders->total(), 0, ',', '.') }} kişi
+                                </td>
+                                <td colspan="3" class="hidden md:table-cell px-3 sm:px-4 py-3 text-xs text-gray-500">
+                                    Toplam {{ number_format($orders->total(), 0, ',', '.') }} kişi
+                                </td>
+                                <td class="px-2 sm:px-4 py-3"></td>
+                                <td class="px-2 sm:px-4 py-3 text-right text-sm font-semibold text-gray-900 whitespace-nowrap tabular-nums">
+                                    {{ number_format($totalRevenueTry, 2, ',', '.') }}
+                                </td>
+                                <td class="hidden md:table-cell px-4 py-3"></td>
+                            </tr>
+                        </tfoot>
+                    @endif
                 </table>
             </div>
-
-            @if ($orders->total() > 0)
-                <p class="text-xs text-gray-500 px-1">
-                    Toplam {{ number_format($orders->total(), 0, ',', '.') }} kişi
-                </p>
-            @endif
 
             <div>{{ $orders->links() }}</div>
         </div>
