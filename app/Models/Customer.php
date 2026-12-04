@@ -19,4 +19,9 @@ class Customer extends Model
     {
         return $this->hasMany(Order::class);
     }
+
+    public function donations(): HasMany
+    {
+        return $this->hasMany(Donation::class);
+    }
 }

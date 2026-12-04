@@ -18,6 +18,9 @@
                     <x-nav-link :href="route('customers.index')" :active="request()->routeIs('customers.*')">
                         Müşteriler
                     </x-nav-link>
+                    <x-nav-link :href="route('donations.index')" :active="request()->routeIs('donations.*')">
+                        Öşür
+                    </x-nav-link>
                     <x-nav-link :href="route('seasons.index')" :active="request()->routeIs('seasons.*')">
                         Sezonlar
                     </x-nav-link>
@@ -84,6 +87,9 @@
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('customers.index')" :active="request()->routeIs('customers.*')">
                 Müşteriler
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('donations.index')" :active="request()->routeIs('donations.*')">
+                Öşür
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('seasons.index')" :active="request()->routeIs('seasons.*')">
                 Sezonlar
