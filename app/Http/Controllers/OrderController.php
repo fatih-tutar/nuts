@@ -39,7 +39,7 @@ class OrderController extends Controller
 
         $totals = (clone $filteredOrders)
             ->join('seasons', 'orders.season_id', '=', 'seasons.id')
-            ->selectRaw('COALESCE(SUM(orders.quantity_kg * seasons.unit_price), 0) as total_revenue_try')
+            ->selectRaw('COALESCE(SUM(orders.quantity_kg), 0) as total_kg, COALESCE(SUM(orders.quantity_kg * seasons.unit_price), 0) as total_revenue_try')
             ->first();
 
         $editing = $this->resolveEditing($request);
@@ -55,6 +55,7 @@ class OrderController extends Controller
                 'status' => $status,
                 'season_id' => $seasonId,
             ],
+            'totalKg' => round((float) ($totals->total_kg ?? 0), 2),
             'totalRevenueTry' => round((float) ($totals->total_revenue_try ?? 0), 2),
             'editing' => $editing,
             'showCreateModal' => $showCreateModal,
