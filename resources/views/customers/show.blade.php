@@ -106,7 +106,7 @@
                                 <td class="px-4 py-3 text-gray-900">{{ $order->season?->year }}</td>
                                 <td class="px-4 py-3 text-gray-700">{{ $order->season?->product?->name }}</td>
                                 <td class="px-4 py-3 text-right text-gray-700">{{ number_format((float) $order->quantity_kg, 2, ',', '.') }}</td>
-                                <td class="px-4 py-3 text-right text-gray-600">{{ number_format((float) ($order->season?->unit_price ?? 0), 2, ',', '.') }}</td>
+                                <td class="px-4 py-3 text-right text-gray-600">{{ number_format((float) $order->unit_price, 2, ',', '.') }}</td>
                                 <td class="px-4 py-3 text-right text-gray-700">{{ number_format($order->revenueTry(), 2, ',', '.') }}</td>
                                 <td class="px-4 py-3">
                                     <span class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium {{ $order->status->badgeClasses() }}">

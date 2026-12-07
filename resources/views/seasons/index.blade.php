@@ -25,7 +25,7 @@
                         <tr>
                             <th class="w-10 px-1 sm:px-2 py-3"></th>
                             <th class="px-4 py-3 text-left font-medium text-gray-500">Sezon</th>
-                            <th class="px-4 py-3 text-right font-medium text-gray-500">Birim fiyat</th>
+                            <th class="px-4 py-3 text-right font-medium text-gray-500">Varsayılan fiyat</th>
                             <th class="px-4 py-3 text-right font-medium text-gray-500">Altın</th>
                             <th class="px-4 py-3 text-right font-medium text-gray-500">Dolar</th>
                             <th class="px-4 py-3 text-right font-medium text-gray-500">Toplam kg</th>
@@ -38,9 +38,9 @@
                         @forelse ($seasons as $season)
                             @php
                                 $kg = (float) ($season->orders_quantity_kg ?? 0);
-                                $revenue = round($kg * (float) $season->unit_price, 2);
-                                $usd = $season->usd_rate > 0 ? round($revenue / (float) $season->usd_rate, 2) : null;
-                                $gold = $season->gold_price > 0 ? round($revenue / (float) $season->gold_price, 2) : null;
+                                $revenue = $season->totalRevenueTry();
+                                $usd = $season->totalRevenueUsd();
+                                $gold = $season->totalRevenueGold();
                             @endphp
                             <tr>
                                 <td class="px-1 sm:px-2 py-3">

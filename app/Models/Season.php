@@ -49,12 +49,22 @@ class Season extends Model
 
     public function totalQuantityKg(): float
     {
+        if (array_key_exists('orders_quantity_kg', $this->attributes)) {
+            return (float) $this->attributes['orders_quantity_kg'];
+        }
+
         return (float) $this->orders()->sum('quantity_kg');
     }
 
     public function totalRevenueTry(): float
     {
-        return round($this->totalQuantityKg() * (float) $this->unit_price, 2);
+        if (array_key_exists('orders_revenue_try', $this->attributes)) {
+            return round((float) $this->attributes['orders_revenue_try'], 2);
+        }
+
+        return round((float) $this->orders()
+            ->selectRaw('COALESCE(SUM(quantity_kg * unit_price), 0) as aggregate')
+            ->value('aggregate'), 2);
     }
 
     public function totalRevenueUsd(): ?float
