@@ -69,6 +69,11 @@ class DashboardController extends Controller
             ->withSum('orders as orders_quantity_kg', 'quantity_kg')
             ->withCount('orders')
             ->withAvg('orders as orders_avg_kg', 'quantity_kg')
+            ->addSelect([
+                'orders_revenue_try' => Order::query()
+                    ->selectRaw('COALESCE(SUM(quantity_kg * unit_price), 0)')
+                    ->whereColumn('orders.season_id', 'seasons.id'),
+            ])
             ->orderBy('year')
             ->get();
 
@@ -84,10 +89,10 @@ class DashboardController extends Controller
             $kg = round((float) ($season->orders_quantity_kg ?? 0), 2);
             $orderCount = (int) $season->orders_count;
             $avgKg = $orderCount > 0 ? round((float) ($season->orders_avg_kg ?? 0), 2) : null;
-            $unitPrice = (float) $season->unit_price;
+            $defaultUnitPrice = (float) $season->unit_price;
             $goldPrice = $season->gold_price !== null ? (float) $season->gold_price : null;
             $usdRate = $season->usd_rate !== null ? (float) $season->usd_rate : null;
-            $revenueTry = round($kg * $unitPrice, 2);
+            $revenueTry = round((float) ($season->orders_revenue_try ?? 0), 2);
             $revenueUsd = $usdRate && $usdRate > 0 ? round($revenueTry / $usdRate, 2) : null;
             $revenueGold = $goldPrice && $goldPrice > 0 ? round($revenueTry / $goldPrice, 2) : null;
 
@@ -120,7 +125,7 @@ class DashboardController extends Controller
                 'year' => (int) $season->year,
                 'product' => $season->product?->name ?? $slug,
                 'slug' => $slug,
-                'unit_price' => $unitPrice,
+                'unit_price' => $defaultUnitPrice,
                 'gold_price' => $goldPrice,
                 'usd_rate' => $usdRate,
                 'total_kg' => $kg,

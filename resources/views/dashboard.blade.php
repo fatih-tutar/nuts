@@ -162,7 +162,7 @@
                             <dd class="mt-1 text-lg font-semibold text-yellow-950" x-text="formatNumber(detail?.revenue_gold)"></dd>
                         </div>
                         <div class="rounded-lg border border-gray-100 p-3">
-                            <dt class="text-xs uppercase tracking-wide text-gray-500">Birim fiyat ₺</dt>
+                            <dt class="text-xs uppercase tracking-wide text-gray-500">Varsayılan birim ₺</dt>
                             <dd class="mt-1 text-base font-medium text-gray-900" x-text="formatNumber(detail?.unit_price)"></dd>
                         </div>
                         <div class="rounded-lg border border-gray-100 p-3">

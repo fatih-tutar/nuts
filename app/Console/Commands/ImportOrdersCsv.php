@@ -105,19 +105,25 @@ class ImportOrdersCsv extends Command
 
                     $status = $this->statusForSeason($season);
 
-                    $order = Order::query()->updateOrCreate(
-                        [
-                            'customer_id' => $customer->id,
-                            'season_id' => $season->id,
-                        ],
-                        [
-                            'quantity_kg' => $quantity,
-                            'status' => $status,
-                            'ordered_on' => $season->order_start_date,
-                        ],
-                    );
+                    $order = Order::query()->firstOrNew([
+                        'customer_id' => $customer->id,
+                        'season_id' => $season->id,
+                    ]);
 
-                    if ($order->wasRecentlyCreated) {
+                    $wasNew = ! $order->exists;
+                    $order->fill([
+                        'quantity_kg' => $quantity,
+                        'status' => $status,
+                        'ordered_on' => $season->order_start_date,
+                    ]);
+
+                    if ($wasNew) {
+                        $order->unit_price = $season->unit_price;
+                    }
+
+                    $order->save();
+
+                    if ($wasNew) {
                         $ordersCreated++;
                     } else {
                         $ordersUpdated++;

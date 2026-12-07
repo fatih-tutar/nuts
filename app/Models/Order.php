@@ -12,6 +12,7 @@ class Order extends Model
         'customer_id',
         'season_id',
         'quantity_kg',
+        'unit_price',
         'status',
         'ordered_on',
         'notes',
@@ -21,6 +22,7 @@ class Order extends Model
     {
         return [
             'quantity_kg' => 'decimal:2',
+            'unit_price' => 'decimal:2',
             'status' => OrderStatus::class,
             'ordered_on' => 'date',
         ];
@@ -38,9 +40,7 @@ class Order extends Model
 
     public function revenueTry(): float
     {
-        $unitPrice = (float) ($this->season?->unit_price ?? 0);
-
-        return round((float) $this->quantity_kg * $unitPrice, 2);
+        return round((float) $this->quantity_kg * (float) $this->unit_price, 2);
     }
 
     public function revenueUsd(): ?float

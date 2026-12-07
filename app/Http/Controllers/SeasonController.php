@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Order;
 use App\Models\Product;
 use App\Models\Season;
 use Illuminate\Http\RedirectResponse;
@@ -16,6 +17,11 @@ class SeasonController extends Controller
         $seasons = Season::query()
             ->with('product')
             ->withSum('orders as orders_quantity_kg', 'quantity_kg')
+            ->addSelect([
+                'orders_revenue_try' => Order::query()
+                    ->selectRaw('COALESCE(SUM(quantity_kg * unit_price), 0)')
+                    ->whereColumn('orders.season_id', 'seasons.id'),
+            ])
             ->orderByDesc('year')
             ->orderBy('product_id')
             ->get();

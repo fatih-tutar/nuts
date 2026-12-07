@@ -38,8 +38,7 @@ class OrderController extends Controller
             ->withQueryString();
 
         $totals = (clone $filteredOrders)
-            ->join('seasons', 'orders.season_id', '=', 'seasons.id')
-            ->selectRaw('COALESCE(SUM(orders.quantity_kg), 0) as total_kg, COALESCE(SUM(orders.quantity_kg * seasons.unit_price), 0) as total_revenue_try')
+            ->selectRaw('COALESCE(SUM(orders.quantity_kg), 0) as total_kg, COALESCE(SUM(orders.quantity_kg * orders.unit_price), 0) as total_revenue_try')
             ->first();
 
         $editing = $this->resolveEditing($request);
@@ -153,6 +152,7 @@ class OrderController extends Controller
             'customer_id' => ['required', 'exists:customers,id'],
             'season_id' => ['required', 'exists:seasons,id'],
             'quantity_kg' => ['required', 'numeric', 'min:0.01'],
+            'unit_price' => ['required', 'numeric', 'min:0'],
             'status' => ['required', Rule::enum(OrderStatus::class)],
             'ordered_on' => ['nullable', 'date'],
             'notes' => ['nullable', 'string'],

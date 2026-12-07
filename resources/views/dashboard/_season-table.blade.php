@@ -14,7 +14,7 @@
                     <th class="px-3 py-3 text-right text-xs font-medium text-gray-500">Kg</th>
                     <th class="px-3 py-3 text-right text-xs font-medium text-gray-500">Sipariş</th>
                     <th class="px-3 py-3 text-right text-xs font-medium text-gray-500">Ort. kg</th>
-                    <th class="px-3 py-3 text-right text-xs font-medium text-gray-500">Birim ₺</th>
+                    <th class="px-3 py-3 text-right text-xs font-medium text-gray-500">Varsayılan ₺</th>
                     <th class="px-3 py-3 text-right text-xs font-medium text-gray-500">$/₺</th>
                     <th class="px-3 py-3 text-right text-xs font-medium text-gray-500">Altın</th>
                     <th class="px-3 py-3 text-right text-xs font-medium text-gray-500">Ciro ₺</th>

@@ -35,8 +35,9 @@
 
 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
     <div>
-        <x-input-label for="{{ $idPrefix }}unit_price" value="Birim fiyat (₺/kg)" />
+        <x-input-label for="{{ $idPrefix }}unit_price" value="Varsayılan birim fiyat (₺/kg)" />
         <x-text-input id="{{ $idPrefix }}unit_price" name="unit_price" type="number" step="0.01" min="0" class="mt-1 block w-full" :value="old('unit_price', $season->unit_price ?? '')" required />
+        <p class="mt-1 text-xs text-gray-500">Yeni siparişlerde önerilen fiyat. Asıl satış fiyatı siparişte girilir.</p>
         <x-input-error :messages="$errors->get('unit_price')" class="mt-2" />
     </div>
     <div>
